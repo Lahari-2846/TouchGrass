@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TouchGrass 🌿</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="level-1">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">Touch<span>Grass</span> 🌿</div>
+    <div class="timer" id="timerDisplay">00:00</div>
+  </div>
+
+  <!-- LEVEL BAR -->
+  <div class="bar-wrap">
+    <div class="bar-bg">
+      <div class="bar-fill" id="levelBar" style="width:5%"></div>
+    </div>
+    <div class="bar-labels">
+      <span>Concerned</span>
+      <span>Passive</span>
+      <span>Worried</span>
+      <span>Attacking</span>
+      <span>DONE</span>
+    </div>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card">
+    <div class="badge" id="levelBadge">LEVEL 1 — POLITELY CONCERNED</div>
+    <div class="emoji" id="character">😊</div>
+    <div class="roast-title" id="roastTitle">Hey, Just a Friendly Reminder!</div>
+    <div class="roast-msg" id="roastMessage">Loading roast...</div>
+
+    <!-- BUTTONS -->
+    <div class="btn-row">
+      <button class="btn-green" onclick="touchGrass()">🌿 TOUCH GRASS</button>
+      <button class="btn-skip" onclick="skipLevel()">Skip Level →</button>
+    </div>
+
+    <!-- MOM BUTTON - hidden until level 5 -->
+    <div id="momBtnWrap"></div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num" id="statMinutes">0</div>
+      <div class="stat-label">Minutes Wasted</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="statRoasts">0</div>
+      <div class="stat-label">Roasts Received</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="statGrass">0</div>
+      <div class="stat-label">Grass Touched</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="statLevel">1</div>
+      <div class="stat-label">Current Level</div>
+    </div>
+  </div>
+
+  <!-- MOM MODAL -->
+  <div class="modal-overlay" id="momModal">
+    <div class="modal-box">
+      <div style="font-size:3rem">📞</div>
+      <div class="modal-title">CALLING YOUR MOM</div>
+      <div class="modal-text">
+        Hi Aunty! Your child has been on their phone for 
+        <strong><span id="momTime">0</span> minutes.</strong> 
+        They have been roasted <strong><span id="momRoasts">0</span> times</strong> 
+        and still haven't touched grass. Please advise immediately.
+      </div>
+      <button class="btn-green" onclick="closeMom()">OKAY I'LL GO OUTSIDE</button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
